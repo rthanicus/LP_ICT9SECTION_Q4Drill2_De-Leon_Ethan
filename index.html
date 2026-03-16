@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heat Index Checker</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(135deg,#667eea,#764ba2);
+margin:0;
+padding:40px;
+color:white;
+text-align:center;
+}
+
+/* layout */
+
+.main{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+/* checker box */
+
+.container{
+background:#1e1e2f;
+padding:25px;
+width:320px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+h1{
+font-size:22px;
+margin-bottom:20px;
+color:#ffcc00;
+}
+
+input{
+width:85%;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:10px 18px;
+background:#ffcc00;
+border:none;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 10px #ffcc00;
+}
+
+.result{
+margin-top:15px;
+background:#2d2d44;
+padding:10px;
+border-radius:8px;
+}
+
+/* table */
+
+.table-box{
+background:white;
+color:black;
+padding:15px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+font-size:14px;
+}
+
+th{
+background:#eee;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>🔥 Drill 2: Heat Index Checker</h2>
+
+<div class="main">
+
+<!-- TABLE -->
+
+<div class="table-box">
+
+<table>
+
+<tr>
+<th>Temperature °C</th>
+<th>Humidity %</th>
+<th>Heat Index</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>20–24</td>
+<td>30–50</td>
+<td>≤27</td>
+<td>Comfortable / Cool</td>
+</tr>
+
+<tr>
+<td>25–27</td>
+<td>40–60</td>
+<td>28–32</td>
+<td>Warm</td>
+</tr>
+
+<tr>
+<td>28–31</td>
+<td>50–70</td>
+<td>33–37</td>
+<td>Hot</td>
+</tr>
+
+<tr>
+<td>32–35</td>
+<td>60–80</td>
+<td>38–41</td>
+<td>Very Hot / Caution</td>
+</tr>
+
+<tr>
+<td>36+</td>
+<td>70–100</td>
+<td>≥42</td>
+<td>Extreme Heat / Danger</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- CHECKER -->
+
+<div class="container">
+
+<h1>Heat Index Checker</h1>
+
+<input type="number" id="temp" placeholder="Temperature °C">
+
+<input type="number" id="humidity" placeholder="Humidity %">
+
+<br><br>
+
+<button onclick="checkHeat()">CHECK</button>
+
+<div class="result">
+<p id="heat"></p>
+<p id="status"></p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function checkHeat(){
+
+var temp = Number(document.getElementById("temp").value);
+var humidity = Number(document.getElementById("humidity").value);
+
+var heat = temp + (humidity/10); 
+var status = "";
+
+if(heat <= 27){
+status = "Comfortable / Cool";
+}
+else if(heat <= 32){
+status = "Warm";
+}
+else if(heat <= 37){
+status = "Hot";
+}
+else if(heat <= 41){
+status = "Very Hot / Caution";
+}
+else{
+status = "Extreme Heat / Danger";
+}
+
+document.getElementById("heat").innerHTML =
+"Heat Index: " + heat.toFixed(1) + " °C";
+
+document.getElementById("status").innerHTML =
+"Status: " + status;
+
+}
+
+</script>
+
+</body>
+</html>
